@@ -85,13 +85,14 @@
 </section>
 
 <section id="kinds">
+  <% selected_kind = @build_hash.key?(params[:target]) ? params[:target] : @build_hash.keys.first %>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-9 mx-auto">
-        <div class="row">
+      <div class="col-9 col-lg-11 col-xl-10 mx-auto">
+        <div class="row justify-content-center">
           <% @build_hash.keys.each do |key| %>
-            <div class="col-12 col-md">
-              <%= content_tag :h4, key.singularize, class: "text-center kinds-titles kind-#{key}", data: {target: key} %>
+            <div class="col-12 col-sm-6 col-lg-auto">
+              <%= tag.button key.singularize, type: "button", class: "kinds-titles", data: { target: key }, aria: { pressed: key == selected_kind } %>
             </div>
           <% end %>
         </div>
@@ -101,11 +102,11 @@
     <div class="row">
       <div class="col-11 mx-auto">
         <% @build_hash.each do |kind, arr| %>
-          <%= content_tag :div, class: "row kind-row kind-#{kind} my-4" do %>
+          <%= tag.div class: "row kind-row my-4", data: { kind: kind }, hidden: kind != selected_kind do %>
             <% arr.each do |building| %>
-              <div class="col-sm-4 col-12 img-build">
-                <%= link_to building_path(building) do %>
-                  <%= building_image_tag building.display_thumbnail_image, resize_to_limit: [900, 900], loading: "lazy", class: "img-fluid w-100 img-build my-3", alt: "Aldo Franco building" %>
+              <div class="col-12 col-sm-6 col-lg-4 img-build">
+                <%= link_to building_path(building), class: "project-link" do %>
+                  <%= building_image_tag building.display_thumbnail_image, resize_to_limit: [900, 900], loading: "lazy", class: "img-fluid w-100 my-lg-3", alt: "" %>
                   <p class="build-text got-thi"><%= building.name.capitalize %></p>
                 <% end %>
               </div>

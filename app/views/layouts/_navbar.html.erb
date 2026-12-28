@@ -3,7 +3,7 @@
   <%= link_to root_path, class: 'navbar-brand' do %>
   <%= image_tag 'logohome.svg', id: 'logo-navbar' %>
   <% end %>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
   <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
@@ -12,31 +12,19 @@
         <%= link_to "home", root_path, class: "nav-link got-thi white-navbar nav-hide", data:{target: "banner"} %>
       </li>
       <li class="nav-item">
-        <% if controller.action_name == "about" %>
-          <%= link_to "About", root_path + "#abount-us", class: "nav-link got-thi white-navbar nav-hide" %>
-        <% else %>
-          <p class="nav-link got-thi white-navbar nav-hide" data-target="abount-us">About</p>
-        <% end %>
+        <%= link_to "About", root_path(anchor: "abount-us"), class: "nav-link got-thi white-navbar nav-hide" %>
       </li>
       <li class="nav-item">
-        <% if controller.action_name == "about" %>
-          <%= link_to "Work", root_path + "#work", class: "nav-link got-thi white-navbar work-content-2" %>
-        <% else %>
-          <p class="nav-link got-thi white-navbar work-content-2" data-target="work">Work</p>
-        <% end %>
+        <%= link_to "Work", root_path(anchor: "work"), class: "nav-link got-thi white-navbar work-content-2" %>
       </li>
       <li class="nav-item">
-        <% if controller.action_name == "about" %>
-          <%= link_to "Jobs", root_path + "#contact", class: "nav-link got-thi white-navbar nav-hide " %>
-        <% else %>
-          <p class="nav-link got-thi white-navbar nav-hide " data-target="contact">Jobs</p>
-        <% end %>
+        <%= link_to "Jobs", controller.action_name == "about" ? root_path(anchor: "contact") : "#contact", class: "nav-link got-thi white-navbar nav-hide" %>
       </li>
       <li class="nav-item">
         <%= link_to "Team", about_path, class: "nav-link got-thi white-navbar nav-hide" %>
       </li>
       <li class="nav-item">
-        <a class="nav-link got-thi white-navbar nav-hide" data-target="contact">Contact</a>
+        <a class="nav-link got-thi white-navbar nav-hide" href="#contact">Contact</a>
       </li>
     </ul>
   </div>

@@ -42,9 +42,6 @@ $futura: Futura;
   background-color: white !important;
   // display:none;
 }
-.back-black{
-  background-color: white !important;
-}
 .btn-white{
   padding: 10px 20px;
   background-color: white;
@@ -207,11 +204,49 @@ nav{
 
 }
 @media (max-width: 991.98px) {
-  nav#transparent-navbar{
-    .navbar-brand{
-      margin-right: 0;
-      margin-left: 0;
+  nav#white-navbar, nav#transparent-navbar {
+    padding: 8px 12px;
+
+    .navbar-toggler {
+      min-height: 44px;
+      border: 0;
     }
+
+    .navbar-nav {
+      max-width: 20rem;
+      margin: 0 auto;
+      padding: 0.5rem 0 1rem;
+      text-align: center;
+    }
+
+    #navbarNav .nav-item {
+      border-bottom: 1px solid rgba($text-gray, 0.2);
+    }
+
+    .nav-link {
+      padding: 0.75rem 0;
+      font-size: 1rem;
+      font-family: $got-thi;
+      font-weight: bold;
+    }
+  }
+
+  #navbarNav.show, #navbarNav.collapsing {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+  }
+
+  #navbarNav.show {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #work-div, #work-div-2 {
+    display: none !important;
+  }
+
+  #abount-us, #work, #contact {
+    scroll-margin-top: 64px;
   }
 
   #logo-navbar{
@@ -221,13 +256,6 @@ nav{
 
   .navbar-brand{
     margin-left: 0rem !important;
-  }
-
-  #banner{
-    .item-title{
-      font-size: 1rem !important;
-      bottom: 5% !important;
-    }
   }
 
   .abount-us-title{
@@ -267,15 +295,6 @@ nav{
 
   .derechos{
     margin-bottom: 4%;
-  }
-
-  #kinds .kinds-titles{
-    margin-bottom: 5% !important;
-    font-size: 0.8rem !important;
-  }
-
-  #kinds .kinds-titles.active:after{
-    width: 50% !important;
   }
 
   .bx-has-controls-direction{
@@ -1037,17 +1056,8 @@ nav#white-navbar{
 // media querys
 
 @media (max-width: 575.98px) {
-  #banner{
-    .slick-slide img {
-      display: block;
-      // height: 300px!important;
-    }
-  }
   #abount-us, #work {
     padding-top: 10%;
-  }
-  #banner{
-    padding-top:5%;
   }
   #contact {
     background-color: #1A1A1A;
@@ -1063,24 +1073,6 @@ nav#white-navbar{
     line-height: 1.3rem;
     text-align: left;
   }
-  #navbarNav{
-    margin-top: 15%;
-    text-align: center;
-  }
-  .navbar-nav {
-    width: 40%;
-    margin: 0 auto;
-    padding-bottom:15%;
-  }
-  #logo-about {
-    margin-top: 15%;
-  }
-  #projects-description #all-projects-title {
-    margin-top: 30%;
-  }
-  nav#white-navbar .nav-item {
-    border-bottom: thin solid #6666661f;
-  }
   #about-description #about-description-title {
     font-size: 1.2rem;
     line-height: 1.3rem;
@@ -1091,53 +1083,11 @@ nav#white-navbar{
     line-height: 1.3rem;
     font-size: 14px;
   }
-  #kinds .kinds-titles.active:after {
-    bottom: -4px!important;
-  }
   #projects-description #all-projects-title {
     font-size: 1.2rem;
   }
-  #footer{
-    height: auto;
-    padding-top:5%;
-  }
-  .item-title-2:after {
-    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0, rgba(0, 0, 0, 0.83) 250%);
-  }
-  #abount-us .about-text {
-    color: #666666;
-    font-family: Gotham-Thin;
-    height: 200px;
-  }
-  .build-text {
-    display: flex!important;
-    border-bottom: 0!important;
-    text-transform: uppercase;
-  }
-  .img-build {
-    opacity: 1;
-    transition: all 0.3s ease;
-  }
   .btn-white{
     margin-top:4%;
-  }
-  .mar-bot{
-    margin-bottom: 3%;
-  }
-  #main-slider #slider-text {
-    bottom: -40%!important;
-  }
-  #similar-projects {
-    background-color: #1A1A1A;
-    padding: 2% 0;
-    padding-top: 35%!important;
-  }
-  #similar-projects #similar-projects-title {
-    margin-top: 15%;
-    margin-bottom: 15%!important;
-  }
-  #main-slider #slider-text {
-    background: none!important;
   }
   .mar-top-15{
     margin-top: 15%;
@@ -1155,9 +1105,6 @@ nav#white-navbar{
   #contact .contact-inputs {
     text-align: center;
 
-  }
-  .navbar-light .navbar-toggler {
-    border-color: transparent!important;
   }
 }
 @media (min-width: 768px) and (max-width: 991.98px) {
@@ -1220,7 +1167,93 @@ nav#white-navbar{
 }
 
 @media (max-width: 991.98px){
-  .banner-slider{
-    margin-top: 60px;
+  #banner, #logo-about {
+    margin-top: 61px;
+  }
+
+  #banner {
+    .banner-slider div .item-container .item-title {
+      font-size: 1rem;
+      letter-spacing: 0;
+      bottom: 1rem;
+      padding: 0 1rem;
+    }
+
+    .item-title-2:after {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      margin: 0;
+      background: linear-gradient(transparent 55%, rgba(0, 0, 0, 0.55));
+      pointer-events: none;
+    }
+  }
+
+  #abount-us .about-text {
+    height: auto;
+  }
+
+  #work .category {
+    background: rgba(black, 0.35);
+
+    a {
+      color: white;
+    }
+
+    &:last-child {
+      flex-grow: 1;
+    }
+  }
+
+  #work .category h5 {
+    margin: 2rem auto;
+  }
+
+  #img-about:after {
+    left: 15%;
+  }
+
+  .lista {
+    padding: 0;
+  }
+
+  #abount-us .about-text, .lista li:not(.active-item-li),
+  #about-description #about-description-text, #aldo #aldo-description,
+  #team .arch-name, #team .arch-title, #footer * {
+    color: rgba(white, 0.85);
+  }
+
+  #contact {
+    .contact-texts {
+      overflow-wrap: anywhere;
+    }
+
+    .contact-icons {
+      filter: brightness(0) invert(1);
+    }
+
+    .form-control::placeholder {
+      color: rgba(white, 0.8);
+    }
+  }
+
+  #footer {
+    height: auto;
+    padding: 1.5rem 0 0.5rem;
+  }
+
+  #footer .text-footer {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+  #footer #logo-footer {
+    display: none;
+  }
+
+  #footer .text-footer > div {
+    width: auto;
+    margin: 0 !important;
   }
 }

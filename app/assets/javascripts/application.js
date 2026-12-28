@@ -16,4 +16,7 @@
 //= require bootstrap
 //= require jquery.slick
 //= require bxslider
-//= require_tree .
+//= require buildings
+//= require cable
+//= require sortable_attachments
+//= require static_pages

@@ -7,6 +7,12 @@ module BuildingsHelper
     else
       legacy_building_image_url(image)
     end
+  rescue ActiveStorage::FileNotFoundError
+    building = image.record
+    paths = image.name == "fullscreen_images" ? building.imagesori : building.images
+    original = paths.find { |path| File.basename(path) == image.filename.to_s }
+    fallback = original || building.thumbnail.presence || paths.first
+    fallback ? legacy_building_image_url(fallback) : image.url
   end
 
   def building_image_tag(image, **options)
@@ -30,6 +36,15 @@ module BuildingsHelper
 
   def legacy_building_image_url(path)
     return path if path.to_s.match?(%r{\Ahttps?://})
+
+    if path.to_s.start_with?("thumbnail/", "buildingsorigin/") && !path.include?("..")
+      candidates = [path]
+      candidates << "thumbnail/#{File.basename(path)}" if path.start_with?("thumbnail/")
+      local = candidates.find do |candidate|
+        Rails.root.join("app/assets/images", candidate).file?
+      end
+      return image_path(local) if local
+    end
 
     escaped_path = path.to_s.split("/").map { |segment| ERB::Util.url_encode(segment) }.join("/")
     "#{CLOUDFRONT_HOST}/#{escaped_path}"

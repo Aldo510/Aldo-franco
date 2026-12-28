@@ -1,0 +1,21 @@
+<% image = local_assigns[:image] || building.display_thumbnail_image %>
+<%= link_to building_path(building), class: "portfolio-project #{'portfolio-project-lead' if lead}" do %>
+  <span class="portfolio-project-media">
+    <% if image.present? %>
+      <% loading = lead ? "eager" : "lazy" %>
+      <% if local_assigns[:asset] %>
+        <%= image_tag image, alt: "", loading: loading, fetchpriority: ("high" if lead), decoding: "async" %>
+      <% else %>
+        <% fallback = building.thumbnail.presence || building.images.first if active_storage_image?(image) %>
+        <%= building_image_tag image, resize_to_limit: [900, 900], defer_processing: true, alt: "", loading: loading, fetchpriority: ("high" if lead), decoding: "async", data: { image_fallback: portfolio_legacy_image_url(fallback) } %>
+      <% end %>
+    <% end %>
+  </span>
+  <span class="portfolio-project-caption">
+    <span class="portfolio-project-name"><%= building.name %></span>
+    <% if building.year.present? %>
+      <span class="portfolio-project-year"><%= building.year %></span>
+    <% end %>
+    <span class="portfolio-arrow" aria-hidden="true"></span>
+  </span>
+<% end %>

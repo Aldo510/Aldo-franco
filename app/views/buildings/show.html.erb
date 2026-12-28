@@ -7,7 +7,7 @@
 <% end %>
 
 <%= render partial: 'layouts/navbar_transparent' %>
-<section id="main-slider-2">
+<section id="main-slider-2" hidden>
   <div class="container-fluid h-100">
     <div class="row align-items-center h-100">
       <div class="slider-fullscreen-2">
@@ -17,7 +17,9 @@
         </div>
         <% end %>
       </div>
-      <%= image_tag "icons/close.svg", id: "icon-close"%>
+      <button type="button" id="icon-close" aria-label="Close gallery">
+        <%= image_tag "icons/close.svg", alt: "", width: 20, height: 20 %>
+      </button>
     </div>
   </div>
 </section>
@@ -89,9 +91,9 @@
       <div class="col-10 offset-1">
         <div class="row">
           <% @similar.each do |building| %>
-          <div class="col-sm-4 col-12 img-build mar-bot">
-            <%= link_to building_path(building), class: "similar-project-link" do %>
-            <%= building_image_tag building.display_thumbnail_image, resize_to_limit: [600, 600], loading: "lazy", decoding: "async", class: "slider-img m-md-4 img-fluid w-100", alt: "Aldo Franco building" %>
+          <div class="col-12 col-sm-6 col-lg-4 img-build">
+            <%= link_to building_path(building), class: "project-link" do %>
+            <%= building_image_tag building.display_thumbnail_image, resize_to_limit: [600, 600], loading: "lazy", decoding: "async", class: "slider-img my-lg-4 img-fluid w-100", alt: "" %>
             <p class="build-text got-thi"><%= building.name.capitalize %></p>
             <% end %>
           </div>
